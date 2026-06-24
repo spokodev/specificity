@@ -118,7 +118,13 @@ const traverse = (
   ) {
     return increment(node, accumulatingResult, "B");
   } else if (node.type === "TypeSelector") {
-    if (node.name !== universalSelectorName) {
+    // A namespace-qualified universal selector (e.g. "ns|*", "*|*", "|*") is
+    // still the universal selector, so compare the local name after any "|"
+    // namespace separator rather than the whole node name
+    const separatorIndex = node.name.lastIndexOf("|");
+    const localName =
+      separatorIndex === -1 ? node.name : node.name.slice(separatorIndex + 1);
+    if (localName !== universalSelectorName) {
       return increment(node, accumulatingResult, "C");
     }
   } else if (node.type === "PseudoElementSelector") {

@@ -22,6 +22,50 @@ describe("calculate specificity", () => {
         C: 0,
       },
     },
+    // Namespaced universal selectors contribute nothing to specificity,
+    // just like the bare universal selector
+    // https://www.w3.org/TR/selectors-4/#specificity-rules
+    {
+      selector: "ns|*",
+      expected: {
+        A: 0,
+        B: 0,
+        C: 0,
+      },
+    },
+    {
+      selector: "*|*",
+      expected: {
+        A: 0,
+        B: 0,
+        C: 0,
+      },
+    },
+    {
+      selector: "|*",
+      expected: {
+        A: 0,
+        B: 0,
+        C: 0,
+      },
+    },
+    // Namespaced type selectors are still type selectors (c)
+    {
+      selector: "ns|a",
+      expected: {
+        A: 0,
+        B: 0,
+        C: 1,
+      },
+    },
+    {
+      selector: "*|a",
+      expected: {
+        A: 0,
+        B: 0,
+        C: 1,
+      },
+    },
     {
       selector: "li",
       expected: {
